@@ -1,32 +1,43 @@
 const sketch = document.querySelector(".sketch");
 const btn = document.createElement("button");
+const button = document.createElement("div");
+button.classList.add("butt");
 btn.textContent = "How many cells per side?";
-sketch.appendChild(btn);
+document.body.prepend(button);
+button.appendChild(btn);
 btn.addEventListener("click", () => promptGrid());
 
 function promptGrid() {
+  document.querySelectorAll(".row").forEach((element) => {
+    element.remove();
+  });
   let numOfCells = prompt("How many cells per side?", 0);
-  grid(numOfCells);
+  rows(numOfCells);
 }
 
 function rows(cells) {
-  for (let i = 0; i < cells; i++) {
-    const row = document.createElement("div");
-    row.classList.add("row");
-    sketch.appendChild(row);
+  if (cells >= 100) {
+    alert("That's too many!");
+  } else {
     for (let i = 0; i < cells; i++) {
-      const column = document.createElement("div");
-      column.classList.add("column");
-      row.appendChild(column);
+      const row = document.createElement("div");
+      row.classList.add("row");
+      sketch.appendChild(row);
+      for (let i = 0; i < cells; i++) {
+        const column = document.createElement("div");
+        column.classList.add("column");
+        row.appendChild(column);
+        column.addEventListener("mouseenter", () => {
+          column.style.backgroundColor = randColor();
+        });
+      }
     }
   }
 }
 
-function grid(cells) {
-  rows(cells);
+function randColor() {
+  const r = Math.floor(Math.random() * 256);
+  const g = Math.floor(Math.random() * 256);
+  const b = Math.floor(Math.random() * 256);
+  return `rgb(${r}, ${g}, ${b})`;
 }
-
-// sketch div
-// create n number of rows
-// create n number of cells in each row: flex
-//
